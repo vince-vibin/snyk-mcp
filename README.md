@@ -1,6 +1,6 @@
 # Snyk API & Web MCP Server (Containerized)
 
-Containerized wrapper for [snyk/saw-mcp](https://github.com/snyk/saw-mcp) (`snyk-apiweb-mcp`), built on a minimal `FROM scratch` final image (non-root, no shell, no OS package manager) and exposing the Snyk API & Web (Probely) MCP server over **Streamable HTTP** (default), **SSE**, or **stdio**.
+Containerized wrapper for [snyk/saw-mcp](https://github.com/snyk/saw-mcp) (`snyk-apiweb-mcp`), built on Google's minimal distroless image (`gcr.io/distroless/python3-debian12:nonroot` — non-root, no shell, no package manager) and exposing the Snyk API & Web (Probely) MCP server over **Streamable HTTP** (default), **SSE**, or **stdio**.
 
 ## Quick Start (Docker Compose)
 
