@@ -28,12 +28,28 @@ The MCP endpoint is now available at `http://localhost:8000/mcp`.
 
 ## Direct Docker Usage
 
-### Build
+### Pull Prebuilt Image (GHCR)
+
+Images are automatically built for `linux/amd64` and `linux/arm64` and published to GitHub Container Registry via `.github/workflows/docker-publish.yml`, with image tags and GitHub Releases mirroring the pinned `snyk-apiweb-mcp` version in `requirements.txt` (kept up to date by Dependabot):
+
+```bash
+docker pull ghcr.io/vince-vibin/snyk-mcp:latest
+# Or pin a specific snyk-apiweb-mcp version:
+docker pull ghcr.io/vince-vibin/snyk-mcp:1.3.0
+```
+
+Run directly from GHCR:
+
+```bash
+docker run --rm -p 8000:8000 \
+  -e MCP_SAW_API_KEY="your-api-key" \
+  ghcr.io/vince-vibin/snyk-mcp:latest
+```
+
+### Build Locally
 
 ```bash
 docker build -t snyk-saw-mcp:latest .
-# Or pin a specific upstream snyk-apiweb-mcp version:
-docker build --build-arg SAW_MCP_VERSION=1.3.0 -t snyk-saw-mcp:1.3.0 .
 ```
 
 ### Run as an HTTP MCP Server (default)

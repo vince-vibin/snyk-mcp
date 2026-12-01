@@ -2,9 +2,7 @@ services:
   snyk-saw-mcp:
     build:
       context: .
-      args:
-        SAW_MCP_VERSION: ${SAW_MCP_VERSION:-1.3.0}
-    image: snyk-saw-mcp:${SAW_MCP_VERSION:-1.3.0}
+    image: snyk-saw-mcp:local
     container_name: snyk-saw-mcp
     restart: unless-stopped
     ports:
