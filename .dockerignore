@@ -1,0 +1,9 @@
+.git
+.gitignore
+.env
+.env.*
+config/config.yaml
+__pycache__
+*.pyc
+README.md
+compose.yaml
