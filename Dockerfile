@@ -2,9 +2,10 @@
 
 FROM python:3.11-slim-bookworm AS builder
 
-ARG SAW_MCP_VERSION=1.3.0
+WORKDIR /build
+COPY requirements.txt .
 
-RUN pip install --no-cache-dir --target /app/site-packages "snyk-apiweb-mcp==${SAW_MCP_VERSION}" \
+RUN pip install --no-cache-dir --target /app/site-packages -r requirements.txt \
     && chmod -R a+rX /app/site-packages
 
 FROM gcr.io/distroless/python3-debian12:nonroot

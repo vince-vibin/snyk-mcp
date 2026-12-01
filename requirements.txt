@@ -1,0 +1,1 @@
+snyk-apiweb-mcp==1.3.0
